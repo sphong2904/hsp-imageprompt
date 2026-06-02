@@ -72,6 +72,16 @@ npm run dev:clean
 | `NEXT_PUBLIC_SITE_URL` | 아니오 | 배포 도메인. OG 메타·프리셋 공유 링크의 기준 URL (기본 `http://localhost:3000`) |
 | `DEBUG_PROMPT_OPTIONS` | 아니오 | `1`이면 API 응답에 `debugOptionContext` 포함. 로컬 `npm run dev`는 `NODE_ENV=development`일 때 자동 포함 |
 
+### API 키 변경 시
+
+`GEMINI_API_KEY`는 **소스 코드에 저장하지 않습니다.** [`lib/config.ts`](lib/config.ts)의 `getApiKey()`가 실행 시 `process.env.GEMINI_API_KEY`만 읽습니다.
+
+| 환경 | 할 일 |
+|------|--------|
+| 로컬 | `.env` 또는 `.env.local`에 키 저장 → **dev 서버 재시작** (`npm run dev`) |
+| Vercel | [프로젝트 Settings → Environment Variables](https://vercel.com/docs/projects/environment-variables)에서 `GEMINI_API_KEY` 수정 → **Redeploy** |
+| GitHub | `.env`는 `.gitignore`로 **커밋하지 않음** (키 유출 방지) |
+
 ## 옵션 적용 검증
 
 스타일·대상 도구·분위기·화면 비율·조명·카메라·색감·품질 옵션은 Gemini 호출 전 `buildOptionContext`로 **두 번**(장면 brief + 최종 compose) 전달됩니다. `auto`/`standard`는 의도적으로 스니펫 줄을 생략하고 AI가 추론합니다.
